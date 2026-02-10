@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI YouTube Description Generator - Free SEO Tool for YouTubers</title>
+    <meta name="description" content="Generate SEO-optimized YouTube descriptions instantly with our free AI tool. Boost CTR, rankings, and engagement with human-like descriptions.">
+    <meta name="keywords" content="youtube description generator, ai youtube description, free youtube seo tool, youtube seo description generator">
+    <style>
+        :root {
+            --yt-red: #FF0000;
+            --yt-dark: #0F0F0F;
+            --yt-gray: #272727;
+            --yt-light-gray: #f1f1f1;
+            --yt-text: #FFFFFF;
+            --yt-text-secondary: #AAAAAA;
+            --border-radius: 12px;
+            --spacing-sm: 16px;
+            --spacing-md: 24px;
+            --spacing-lg: 40px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+            padding: 0;
+            margin: 0;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-sm);
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--yt-dark) 0%, var(--yt-gray) 100%);
+            color: var(--yt-text);
+            padding: var(--spacing-lg) 0;
+            border-bottom: 4px solid var(--yt-red);
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-sm);
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--yt-text-secondary);
+            max-width: 700px;
+            margin: 0 auto var(--spacing-lg);
+        }
+
+        .tool-section {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: var(--spacing-lg);
+            margin: -40px auto var(--spacing-lg);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            position: relative;
+            z-index: 10;
+        }
+
+        .tool-title {
+            color: var(--yt-dark);
+            font-size: 1.8rem;
+            margin-bottom: var(--spacing-md);
+            text-align: center;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-md);
+        }
+
+        @media (min-width: 768px) {
+            .form-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--yt-dark);
+        }
+
+        .required::after {
+            content: " *";
+            color: var(--yt-red);
+        }
+
+        input, textarea, select {
+            padding: 14px;
+            border: 2px solid #e0e0e0;
+            border-radius: var(--border-radius);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+            background-color: white;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--yt-red);
+            box-shadow: 0 0 0 3px rgba(255, 0, 0, 0.1);
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .generate-btn {
+            background-color: var(--yt-red);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            display: block;
+            margin: var(--spacing-md) auto;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .generate-btn:hover {
+            background-color: #cc0000;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 0, 0, 0.2);
+        }
+
+        .generate-btn:active {
+            transform: translateY(0);
+        }
+
+        .output-section {
+            background-color: var(--yt-light-gray);
+            border-radius: var(--border-radius);
+            padding: var(--spacing-lg);
+            margin-top: var(--spacing-lg);
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .output-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-md);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .output-title {
+            font-size: 1.5rem;
+            color: var(--yt-dark);
+        }
+
+        .copy-btn {
+            background-color: var(--yt-gray);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .copy-btn:hover {
+            background-color: var(--yt-dark);
+        }
+
+        .copy-btn.copied {
+            background-color: #28a745;
+        }
+
+        .output-content {
+            background-color: white;
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius);
+            white-space: pre-wrap;
+            font-family: inherit;
+            line-height: 1.7;
+            border: 1px solid #e0e0e0;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .seo-content {
+            padding: var(--spacing-lg) 0;
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: var(--yt-dark);
+            margin-bottom: var(--spacing-md);
+            text-align: center;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            color: var(--yt-dark);
+            margin: var(--spacing-lg) 0 var(--spacing-sm);
+        }
+
+        .content-section {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        ul {
+            padding-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid #eee;
+            padding-bottom: var(--spacing-md);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .faq-question {
+            font-weight: 700;
+            color: var(--yt-dark);
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        footer {
+            background-color: var(--yt-dark);
+            color: var(--yt-text-secondary);
+            padding: var(--spacing-lg) 0;
+            text-align: center;
+            margin-top: var(--spacing-lg);
+        }
+
+        .disclaimer {
+            font-size: 0.9rem;
+            max-width: 800px;
+            margin: var(--spacing-md) auto;
+            color: #888;
+        }
+
+        .copyright {
+            margin-top: var(--spacing-md);
+            font-size: 0.9rem;
+        }
+
+        .made-for {
+            color: var(--yt-red);
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .tool-section {
+                padding: var(--spacing-md);
+                margin-top: -20px;
+            }
+            
+            .content-section {
+                padding: var(--spacing-md);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>AI YouTube Description Generator – Free SEO Optimized Tool</h1>
+            <p class="hero-subtitle">Generate compelling, SEO-optimized YouTube descriptions in seconds. Boost your CTR, improve rankings, and engage viewers with AI-powered descriptions.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="tool-section">
+            <h2 class="tool-title">Generate Your YouTube Description</h2>
+            
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="videoTitle" class="required">Video Title</label>
+                    <input type="text" id="videoTitle" placeholder="e.g., How I Grew My YouTube Channel in 30 Days">
+                </div>
+                
+                <div class="form-group">
+                    <label for="videoType" class="required">Video Type</label>
+                    <select id="videoType">
+                        <option value="educational">Educational</option>
+                        <option value="vlog">Vlog</option>
+                        <option value="gaming">Gaming</option>
+                        <option value="tech">Tech</option>
+                        <option value="finance">Finance</option>
+                        <option value="motivation">Motivation</option>
+                        <option value="podcast">Podcast</option>
+                    </select>
+                </div>
+                
+                <div class="form-group full-width">
+                    <label for="videoSummary" class="required">Video Topic / Summary</label>
+                    <textarea id="videoSummary" placeholder="Describe what your video is about, key points, target audience..."></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="descriptionTone" class="required">Description Tone</label>
+                    <select id="descriptionTone">
+                        <option value="professional">Professional</option>
+                        <option value="friendly">Friendly</option>
+                        <option value="energetic">Energetic</option>
+                        <option value="storytelling">Storytelling</option>
+                        <option value="seo-focused">SEO-focused</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="descriptionLength" class="required">Description Length</label>
+                    <select id="descriptionLength">
+                        <option value="short">Short (100–150 words)</option>
+                        <option value="medium" selected>Medium (200–250 words)</option>
+                        <option value="long">Long (300–350 words)</option>
+                    </select>
+                </div>
+            </div>
+            
+            <button id="generateBtn" class="generate-btn">Generate YouTube Description</button>
+            
+            <div id="outputSection" class="output-section">
+                <div class="output-header">
+                    <h3 class="output-title">Your Generated Description</h3>
+                    <button id="copyBtn" class="copy-btn">
+                        <span>📋 Copy to Clipboard</span>
+                    </button>
+                </div>
+                <div id="outputContent" class="output-content"></div>
+            </div>
+        </section>
+
+        <section class="seo-content">
+            <div class="content-section">
+                <h2>Free AI YouTube Description Generator</h2>
+                <p>Welcome to the ultimate <strong>AI YouTube Description Generator</strong> – a completely free tool designed to help YouTubers, content creators, and marketers craft SEO-optimized descriptions that drive clicks, engagement, and growth. In today's competitive YouTube landscape, your video description plays a crucial role in both viewer retention and search ranking. Our tool uses intelligent templates and proven SEO strategies to generate human-like descriptions that work.</p>
+                
+                <h3>Why Use Our YouTube Description Generator?</h3>
+                <p>Creating compelling YouTube descriptions manually is time-consuming and requires SEO expertise. Our tool solves this by providing:</p>
+                <ul>
+                    <li><strong>SEO Optimization:</strong> Naturally integrates keywords to boost your video's visibility in YouTube and Google search.</li>
+                    <li><strong>Time Efficiency:</strong> Generate a complete, ready-to-use description in under 10 seconds.</li>
+                    <li><strong>Engagement Hooks:</strong> The first two lines are crafted to maximize click-through rates and keep viewers watching.</li>
+                    <li><strong>Professional Structure:</strong> Includes all essential elements: hook, body, call-to-action, timestamps, and hashtags.</li>
+                    <li><strong>No Cost:</strong> 100% free with no sign-ups, no limits, and no hidden fees.</li>
+                </ul>
+                
+                <h3>How to Use This Tool – Step by Step</h3>
+                <p>Using our <strong>free YouTube SEO tool</strong> is straightforward:</p>
+                <ol>
+                    <li><strong>Enter Your Video Title:</strong> Provide the exact or working title of your YouTube video.</li>
+                    <li><strong>Select Video Type:</strong> Choose the category that best matches your content (Educational, Vlog, Gaming, Tech, etc.).</li>
+                    <li><strong>Describe Your Video:</strong> Add a brief summary or key points covered in your video.</li>
+                    <li><strong>Choose Tone & Length:</strong> Pick the desired tone (Professional, Friendly, etc.) and description length.</li>
+                    <li><strong>Generate & Copy:</strong> Click "Generate YouTube Description," then copy the output directly to your video.</li>
+                </ol>
+                
+                <h3>Who Should Use This AI YouTube Description Generator?</h3>
+                <p>This tool is perfect for:</p>
+                <ul>
+                    <li><strong>Beginner YouTubers:</strong> Who want professional descriptions without hiring a copywriter.</li>
+                    <li><strong>Seasoned Creators:</strong> Looking to streamline their workflow and maintain consistency.</li>
+                    <li><strong>Marketing Teams:</strong> Needing quick, on-brand descriptions for multiple videos.</li>
+                    <li><strong>Small Businesses:</strong> Using YouTube for marketing but lacking dedicated SEO resources.</li>
+                    <li><strong>Anyone</strong> who wants to improve their YouTube SEO and viewer engagement effortlessly.</li>
+                </ul>
+            </div>
+            
+            <div class="content-section">
+                <h2>Frequently Asked Questions (FAQ)</h2>
+                
+                <div class="faq-item">
+                    <div class="faq-question">What is an AI YouTube Description Generator?</div>
+                    <p>An AI YouTube Description Generator is a tool that automatically creates optimized video descriptions using intelligent templates and SEO best practices. It saves time and improves video discoverability.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">Is this tool free to use?</div>
+                    <p>Yes, absolutely. Our <strong>AI YouTube Description Generator</strong> is 100% free with no usage limits, hidden fees, or required sign-ups. We built it to help the creator community.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">Does this tool really help with YouTube SEO?</div>
+                    <p>Yes! The generated descriptions include strategically placed keywords, engaging hooks, relevant hashtags, and proper structure – all factors that positively impact YouTube's search algorithm and recommendation system.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">Can I use it for YouTube Shorts?</div>
+                    <p>Certainly. While Shorts descriptions are typically shorter, our tool can generate concise, engaging descriptions perfect for Shorts. Choose the "Short" length option for best results.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">Do I need to sign up or create an account?</div>
+                    <p>No account is required. This is a frontend-only tool that runs entirely in your browser. Your data never leaves your device, ensuring privacy and immediate access.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p class="disclaimer">Disclaimer: This tool generates descriptions based on templates and inputs. Always review and customize the output to match your video content accurately. We are not affiliated with YouTube or Google.</p>
+            <p class="made-for">Made for YouTubers ❤️</p>
+            <p class="copyright">© <span id="currentYear"></span> AI YouTube Description Generator. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const generateBtn = document.getElementById('generateBtn');
+        const outputSection = document.getElementById('outputSection');
+        const outputContent = document.getElementById('outputContent');
+        const copyBtn = document.getElementById('copyBtn');
+        const currentYearSpan = document.getElementById('currentYear');
+        
+        currentYearSpan.textContent = new Date().getFullYear();
+        
+        const templates = {
+            hooks: {
+                professional: [
+                    "🚀 Ready to level up? In this video, we're breaking down everything you need to know about:",
+                    "📈 Want better results? Watch this complete guide where I reveal:",
+                    "✨ Discover the exact strategies I use to achieve:",
+                    "🔥 This is the most comprehensive tutorial on YouTube about:"
+                ],
+                friendly: [
+                    "Hey everyone! 👋 In today's video, we're chatting about:",
+                    "You asked, I'm answering! Here's everything you wanted to know about:",
+                    "I'm so excited to share this with you! Let's dive right into:",
+                    "Guess what? I've been working on something special about:"
+                ],
+                energetic: [
+                    "BREAKING: This changes everything! 🤯 Watch now to learn:",
+                    "WARNING: Don't skip this video if you want to master:",
+                    "HERE IT IS! The ultimate guide you've been waiting for about:",
+                    "YOU NEED TO SEE THIS! The secret to unlocking:"
+                ],
+                storytelling: [
+                    "It all started when I discovered something incredible about...",
+                    "I never thought this would happen, but after researching:",
+                    "Let me tell you a story that completely changed how I view:",
+                    "Picture this: You're struggling with [topic], then you find this solution:"
+                ],
+                "seo-focused": [
+                    "Learn exactly how to [primary keyword] in this step-by-step tutorial.",
+                    "The complete guide to [primary keyword] for beginners to advanced.",
+                    "[Primary keyword] explained: Everything you need to know.",
+                    "How to [primary keyword] faster, better, and smarter."
+                ]
+            },
+            
+            ctas: {
+                professional: "If you found this video helpful, please give it a thumbs up 👍 and share it with someone who could benefit. Don't forget to subscribe for more content like this!",
+                friendly: "If you enjoyed this, smash that like button! ❤️ Share it with a friend and subscribe for more awesome content every week!",
+                energetic: "LIKE this video if you learned something! 🔥 SHARE it to spread the knowledge! SUBSCRIBE for more game-changing content!",
+                storytelling: "If this story resonated with you, let me know with a thumbs up! Share your thoughts in the comments and subscribe for more stories like this.",
+                "seo-focused": "Like, share, and subscribe for more SEO-optimized tutorials. Turning on notifications (🔔) ensures you never miss an upload!"
+            },
+            
+            hashtags: {
+                educational: ["#Education", "#Learn", "#Tutorial", "#HowTo", "#Tips", "#Knowledge", "#Study", "#DIY", "#Skills", "#Guide", "#Explained", "#Learning", "#Information", "#Training", "#Lesson"],
+                vlog: ["#Vlog", "#DailyVlog", "#Life", "#Lifestyle", "#DayInMyLife", "#Vlogger", "#Storytime", "#Personal", "#Experience", "#Journey", "#Adventure", "#Update", "#BehindTheScenes", "#RealLife", "#Moments"],
+                gaming: ["#Gaming", "#Gameplay", "#Gamer", "#Walkthrough", "#LetsPlay", "#PCGaming", "#ConsoleGaming", "#IndieGame", "#Review", "#Tips", "#Strategy", "#Esports", "#Multiplayer", "#SinglePlayer", "#GameDev"],
+                tech: ["#Tech", "#Technology", "#Gadgets", "#Review", "#Tutorial", "#Innovation", "#Digital", "#Future", "#AI", "#Software", "#Hardware", "#Programming", "#Coding", "#TechNews", "#Smartphone"],
+                finance: ["#Finance", "#Money", "#Investing", "#PersonalFinance", "#Stocks", "#Crypto", "#Budgeting", "#Wealth", "#FinancialFreedom", "#Tips", "#Economy", "#Trading", "#Savings", "#Entrepreneur", "#Business"],
+                motivation: ["#Motivation", "#Inspiration", "#Success", "#Mindset", "#Goals", "#SelfImprovement", "#Positive", "#Growth", "#LifeLessons", "#Achievement", "#Dreams", "#Ambition", "#Discipline", "#Focus", "#Winner"],
+                podcast: ["#Podcast", "#Interview", "#Conversation", "#Discussion", "#Talk", "#DeepDive", "#Insights", "#Perspectives", "#Storytelling", "#Dialogue", "#Questions", "#Answers", "#Thoughts", "#Opinions", "#Chat"]
+            }
+        };
+        
+        function generateDescription() {
+            const title = document.getElementById('videoTitle').value.trim();
+            const summary = document.getElementById('videoSummary').value.trim();
+            const videoType = document.getElementById('videoType').value;
+            const tone = document.getElementById('descriptionTone').value;
+            const length = document.getElementById('descriptionLength').value;
+            
+            if (!title || !summary) {
+                alert("Please fill in both Video Title and Video Summary fields.");
+                return;
+            }
+            
+            const keywords = extractKeywords(title + " " + summary);
+            const primaryKeyword = keywords[0] || videoType;
+            
+            const hooks = templates.hooks[tone];
+            const hook = hooks[Math.floor(Math.random() * hooks.length)];
+            
+            let bodyLength;
+            switch(length) {
+                case 'short': bodyLength = 4; break;
+                case 'medium': bodyLength = 6; break;
+                case 'long': bodyLength = 8; break;
+                default: bodyLength = 6;
+            }
+            
+            const body = createBodyParagraphs(summary, videoType, tone, bodyLength);
+            const timestamps = generateTimestamps(bodyLength);
+            const hashtags = templates.hashtags[videoType];
+            const selectedHashtags = hashtags.slice(0, 12);
+            const cta = templates.ctas[tone];
+            
+            let description = "";
+            description += `${hook}\n`;
+            description += `${title} - Watch to the end for the most important insights!\n\n`;
+            description += "📝 ABOUT THIS VIDEO:\n";
+            description += body + "\n\n";
+            
+            if (timestamps && length !== 'short') {
+                description += "⏱️ TIMESTAMPS:\n";
+                description += timestamps + "\n\n";
+            }
+            
+            description += "👋 CONNECT WITH ME:\n";
+            description += cta + "\n\n";
+            description += "💬 COMMENT BELOW:\n";
+            description += `What's your biggest question about ${primaryKeyword}? Let me know!\n\n`;
+            description += "🔖 HASHTAGS:\n";
+            description += selectedHashtags.join(" ") + "\n";
+            description += `#${videoType.charAt(0).toUpperCase() + videoType.slice(1)} #YouTube #Creator`;
+            
+            outputContent.textContent = description;
+            outputSection.style.display = 'block';
+            outputSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        
+        function createBodyParagraphs(summary, videoType, tone, paragraphCount) {
+            const sentences = [
+                `In this ${videoType} video, we explore ${summary.toLowerCase()}.`,
+                `You'll learn practical strategies that you can implement immediately.`,
+                `I share my personal experience and the lessons I've learned along the way.`,
+                `This information is backed by research and real-world application.`,
+                `Whether you're a beginner or experienced, there's something here for you.`,
+                `We break down complex concepts into easy-to-understand steps.`,
+                `The methods shown have been tested and proven effective.`,
+                `By the end of this video, you'll have a clear action plan to follow.`,
+                `This could save you hours of trial and error on your own.`,
+                `Many creators overlook this, but it's crucial for success.`
+            ];
+            
+            let selectedSentences = [...sentences];
+            
+            if (tone === 'professional') {
+                selectedSentences = selectedSentences.map(s => s.replace("I share", "We present"));
+            } else if (tone === 'friendly') {
+                selectedSentences = selectedSentences.map(s => s.replace("we explore", "let's explore together"));
+            }
+            
+            const shuffled = [...selectedSentences].sort(() => 0.5 - Math.random());
+            const selected = shuffled.slice(0, paragraphCount);
+            
+            return selected.join(" ");
+        }
+        
+        function generateTimestamps(count) {
+            const topics = [
+                "Introduction",
+                "Key Concept Explained",
+                "Step-by-Step Process",
+                "Common Mistakes",
+                "Advanced Tips",
+                "Tools & Resources",
+                "Case Study",
+                "Implementation Guide",
+                "Q&A",
+                "Conclusion"
+            ];
+            
+            let timestamps = "";
+            let minute = 0;
+            
+            for (let i = 0; i < Math.min(count, topics.length); i++) {
+                minute += Math.floor(Math.random() * 3) + 1;
+                timestamps += `${minute < 10 ? '0' : ''}${minute}:00 - ${topics[i]}\n`;
+            }
+            
+            return timestamps;
+        }
+        
+        function extractKeywords(text) {
+            const words = text.toLowerCase().split(/\W+/);
+            const commonWords = new Set(['the', 'a', 'an', 'and', 'or', 'but', 'in', 'on', 'at', 'to', 'for', 'of', 'with', 'by', 'is', 'are', 'was', 'were', 'this', 'that', 'these', 'those', 'i', 'you', 'we', 'they', 'my', 'your', 'our', 'their', 'how', 'what', 'when', 'where', 'why', 'how']);
+            
+            const frequency = {};
+            words.forEach(word => {
+                if (word.length > 3 && !commonWords.has(word)) {
+                    frequency[word] = (frequency[word] || 0) + 1;
+                }
+            });
+            
+            return Object.entries(frequency)
+                .sort((a, b) => b[1] - a[1])
+                .map(entry => entry[0]);
+        }
+        
+        function copyToClipboard() {
+            const text = outputContent.textContent;
+            
+            navigator.clipboard.writeText(text).then(() => {
+                const originalText = copyBtn.innerHTML;
+                copyBtn.innerHTML = '✅ Copied!';
+                copyBtn.classList.add('copied');
+                
+                setTimeout(() => {
+                    copyBtn.innerHTML = originalText;
+                    copyBtn.classList.remove('copied');
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+                alert('Failed to copy text to clipboard. Please select and copy manually.');
+            });
+        }
+        
+        generateBtn.addEventListener('click', generateDescription);
+        copyBtn.addEventListener('click', copyToClipboard);
+        
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && (e.target.id === 'videoTitle' || e.target.id === 'videoSummary')) {
+                generateDescription();
+            }
+        });
+        
+        window.addEventListener('DOMContentLoaded', () => {
+            outputContent.textContent = "Your generated description will appear here. Fill out the form above and click 'Generate YouTube Description'.";
+        });
+    </script>
+</body>
+</html>
